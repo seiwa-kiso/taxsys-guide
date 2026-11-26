@@ -2,6 +2,12 @@
   "source": "https://docs.taxsys.so-labo.co.jp/releases",
   "releases": [
     {
+      "version": "v3.7.0",
+      "url": "https://docs.taxsys.so-labo.co.jp/releases/v3-7-0",
+      "date": "2026-11-26",
+      "summary": "税務管理の列設定・カスタム項目・スタッフの閲覧のみ、顧問先ごとの利用しない税区分の設定、権限の種類ごとの操作の設定、現金出納帳の複合仕訳・金額保持"
+    },
+    {
       "version": "v3.6.0",
       "url": "https://docs.taxsys.so-labo.co.jp/releases/v3-6-0",
       "date": "2026-11-12",
@@ -174,12 +180,6 @@
       "url": "https://docs.taxsys.so-labo.co.jp/releases/v2-9-0",
       "date": "2026-03-23",
       "summary": "顧問先詳細画面リニューアル、サイドバー構造改修、OCR編集機能強化"
-    },
-    {
-      "version": "v2.8.0",
-      "url": "https://docs.taxsys.so-labo.co.jp/releases/v2-8-0",
-      "date": "2026-03-12",
-      "summary": "弥生会計向け仕訳データ作成、事前確定届出給与管理、期限後申告管理統合"
     }
   ]
 }
