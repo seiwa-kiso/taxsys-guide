@@ -2,6 +2,12 @@
   "source": "https://docs.taxsys.so-labo.co.jp/releases",
   "releases": [
     {
+      "version": "v3.8.0",
+      "url": "https://docs.taxsys.so-labo.co.jp/releases/v3-8-0",
+      "date": "2026-12-10",
+      "summary": "顧問先からの資料回収ルーム、OCR出力結果のタグ・証憑付きPDF・複数タブの一括CSV出力、freeeへの取引登録、相続の書類の自動振り分けと債務・葬式費用・その他の財産の達人出力"
+    },
+    {
       "version": "v3.7.0",
       "url": "https://docs.taxsys.so-labo.co.jp/releases/v3-7-0",
       "date": "2026-11-26",
@@ -174,12 +180,6 @@
       "url": "https://docs.taxsys.so-labo.co.jp/releases/v2-10-0",
       "date": "2026-04-02",
       "summary": "「利用状況インサイト」ページの追加、OCR処理完了後のファイル名自動リネーム機能の追加、AI-OCR追加購入における「1,000クレジット」プランの追加"
-    },
-    {
-      "version": "v2.9.0",
-      "url": "https://docs.taxsys.so-labo.co.jp/releases/v2-9-0",
-      "date": "2026-03-23",
-      "summary": "顧問先詳細画面リニューアル、サイドバー構造改修、OCR編集機能強化"
     }
   ]
 }
