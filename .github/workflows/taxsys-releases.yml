@@ -22,25 +22,42 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Fetch official release metadata
+      - name: Fetch and publish official release metadata
         if: github.event_name != 'push'
-        run: python scripts/update_releases.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
-      - name: Commit if changed
-        if: github.event_name != 'push'
+        env:
+          FORCE_REFRESH: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
         run: |
-          if git diff --quiet -- releases.json; then
-            echo 'No change'
-          else
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            # Reset only the disposable Actions checkout, never the remote branch.
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/update_releases.py $FORCE_REFRESH
+            if git diff --quiet -- releases.json; then
+              echo 'No change'
+              exit 0
+            fi
             git add releases.json
             git commit -m 'docs: sync official TaxSys release notes'
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "::warning::Push failed (attempt $attempt/3); refreshing main before retry"
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 5))
+            fi
+          done
+          echo "::error::Unable to publish release metadata after three attempts"
+          exit 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
